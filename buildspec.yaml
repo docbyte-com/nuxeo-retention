@@ -11,7 +11,6 @@ phases:
     commands:
       - aws s3 sync s3://dev.tools.s3.devops.docbyte.cloud/ ~/tools/
       - chmod a+x -R ~/tools/
-      - n 14
       - . ~/tools/prepEnv-new.sh
       - echo Build Started
   pre_build:

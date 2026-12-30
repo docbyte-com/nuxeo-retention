@@ -2,12 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>cloud.docbyte.nuxeo</groupId>
+    <groupId>com.docbyte.nuxeo</groupId>
     <artifactId>nuxeo-parent</artifactId>
-    <version>2025.09.11-7</version>
+    <version>2027.1.0-SNAPSHOT</version>
   </parent>
 
-  <groupId>cloud.docbyte.nuxeo.retention</groupId>
+  <groupId>com.docbyte.nuxeo.retention</groupId>
   <artifactId>nuxeo-retention-parent</artifactId>
   <name>Nuxeo Retention Management Parent</name>
   <version>2025.1-SNAPSHOT</version>
@@ -18,35 +18,17 @@
 
   <properties>
       <nuxeo.skip.enforcer>true</nuxeo.skip.enforcer>
-    <frontend-plugin.node.version>v22.17.0</frontend-plugin.node.version>
-    <frontend-plugin.node.download.root/>
-    <frontend-plugin.node.server.id/>
-    <frontend-plugin.node.npm.userconfig>${env.HOME}/.npmrc</frontend-plugin.node.npm.userconfig>
-    <frontend-plugin.ftest.nuxeoUrl>http://localhost:8080</frontend-plugin.ftest.nuxeoUrl>
   </properties>
 
   <modules>
     <module>nuxeo-retention</module>
-    <module>nuxeo-retention-package</module>
-    <module>nuxeo-retention-web</module>
   </modules>
 
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>cloud.docbyte.nuxeo.retention</groupId>
+        <groupId>com.docbyte.nuxeo.retention</groupId>
         <artifactId>nuxeo-retention</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>cloud.docbyte.nuxeo.retention</groupId>
-        <artifactId>nuxeo-retention-package</artifactId>
-        <version>${project.version}</version>
-        <type>zip</type>
-      </dependency>
-      <dependency>
-        <groupId>cloud.docbyte.nuxeo.retention</groupId>
-        <artifactId>nuxeo-retention-web</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>
@@ -90,19 +72,6 @@
           <version>2.43.0</version>
           <configuration combine.children="append">
             <ratchetFrom>origin/lts-2025</ratchetFrom>
-          </configuration>
-        </plugin>
-        <plugin>
-          <groupId>com.github.eirslett</groupId>
-          <artifactId>frontend-maven-plugin</artifactId>
-          <version>1.15.1</version>
-          <configuration>
-            <nodeVersion>${frontend-plugin.node.version}</nodeVersion>
-            <nodeDownloadRoot>${frontend-plugin.node.download.root}</nodeDownloadRoot>
-            <serverId>${frontend-plugin.node.server.id}</serverId>
-            <environmentVariables>
-              <NPM_CONFIG_USERCONFIG>${frontend-plugin.node.npm.userconfig}</NPM_CONFIG_USERCONFIG>
-            </environmentVariables>
           </configuration>
         </plugin>
       </plugins>
