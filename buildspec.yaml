@@ -3,6 +3,8 @@ env:
   variables:
     CHANGELIST: "-SNAPSHOT"
     AWS_ACCOUNT_ID: "518241560725"
+    # eslint 7 crashes on the async-function package when v8-compile-cache is on
+    DISABLE_V8_COMPILE_CACHE: "1"
 
 phases:
   install:
